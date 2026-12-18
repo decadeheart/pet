@@ -276,6 +276,22 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font: 400 24px/1 Arial; color: var(--rust); }
 details[open] summary { color: var(--rust); padding-bottom: 12px; }
 details[open] summary::after { content: "−"; }
+.more { margin-block: -22px 45px; }
+.more a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #f2f1e6;
+  border: 1px solid #dedfce;
+  border-radius: 18px;
+  padding: 23px 28px;
+  color: #214838;
+}
+.bars { padding: 12px; width: 56px; height: 56px; stroke-width: 3.5; background: #193d31; color: #c6f0be; border-radius: 14px; }
+.more strong { display: block; font-size: 17px; }
+.more strong + span { font-size: 14px; color: #536051; }
+.more-action { margin-left: auto; font-size: 15px; white-space: nowrap; }
+.more a:hover { color: #214838; background: #e5eddc; }
 footer {
   border-top: 1px solid var(--rule);
   min-height: 92px;
@@ -364,9 +380,15 @@ video { display: block; width: 100%; border-radius: 12px; aspect-ratio: 9/16; ba
 @media (max-width: 520px) {
   .wrap { width: 90%; }
   header { height: 68px; }
+  .more { margin-block: -6px 30px; }
+  .more a { display: grid; grid-template-columns: 36px 1fr; padding: 15px; gap: 4px 12px; }
+  .more strong { font-size: 15px; }
+  .more strong + span, .more-action { font-size: 13px; }
+  .more-action { grid-column: 2; margin-left: 0; }
+  .bars { width: 36px; height: 36px; padding: 7px; border-radius: 10px; align-self: start; }
   .brand { font-size: 18px; gap: 6px; letter-spacing: .025em; }
   .brand img { width: 30px; height: 30px; }
-  nav { gap: 15px; font-size: 13px; }
+  nav { gap: 10px; font-size: 13px; }
   .github { padding: 0 11px; min-height: 34px; font-size: 13px; }
   .hero { padding-top: 28px; padding-bottom: 87px; }
   .eyebrow { font-size: 13px; }
@@ -388,6 +410,9 @@ video { display: block; width: 100%; border-radius: 12px; aspect-ratio: 9/16; ba
   footer { gap: 8px 16px; padding-block: 20px; font-size: 13px; flex-wrap: wrap; }
   footer span { width: 100%; }
   footer a { margin-left: auto; }
+}
+@media (max-width: 378px) {
+  nav a[href="#notes"] span { display: none; }
 }
 @media (max-width: 359px) {
   .brand { font-size: 16px; gap: 4px; }
