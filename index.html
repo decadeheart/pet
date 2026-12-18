@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8ef">
+  <title>遇见你之前 · 宠物时光机</title>
+  <meta name="description" content="如果相遇时它已经长大了呢？切换猫咪和狗狗，看看 AI 想象中它们 1、2、5 个月的模样，听听一张童年照背后的开发故事。">
+  <link rel="canonical" href="https://decadeheart.github.io/pet/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="遇见你之前 · 宠物时光机">
+  <meta property="og:url" content="https://decadeheart.github.io/pet/">
+  <meta property="og:description" content="用一张现在的照片，想象它小时候的模样。猫狗都有，从满月看到五个月。">
+  <meta property="og:image" content="https://decadeheart.github.io/pet/assets/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="橘白猫现在与两个月大时的 AI 样片">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/paw.svg">
+  <link rel="preload" href="fonts/notoserifsc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="cat" viewBox="0 0 24 24">
+      <path d="m2.8 12 .8-8.8 5.1 3.3a13 13 0 0 1 6.6 0l5.1-3.3.8 8.8c1 5.3-3.4 8.7-9.2 8.7S1.8 17.3 2.8 12Z"/>
+      <path d="M7.7 12.4v1.1m8.6-1.1v1.1m-5.3 2h2L12 16Z"/>
+    </symbol>
+    <symbol id="dog" viewBox="0 0 24 24">
+      <path d="M7.5 7.8c-.3 2.6-1.4 7-4.7 6.6-3.2-.4-.5-7.8 2.2-10 1.2-1 2.4-.5 3.9.6 2-.6 4.2-.6 6.2 0 1.5-1.1 2.7-1.6 3.9-.6 2.7 2.2 5.4 9.6 2.2 10-3.3.4-4.4-4-4.7-6.6M5.1 14c0 4.8 2.9 6.7 6.9 6.7s6.9-1.9 6.9-6.7"/>
+      <path d="M9.1 12v1m5.8-1v1M11 15.5h2l-1 .9Z"/>
+    </symbol>
+    <symbol id="git" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.08 0 0 .98-.32 3.19 1.19a11.2 11.2 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="assets/paw.svg" width="38" height="38" alt="">遇见你之前</a>
+    <nav aria-label="项目导航">
+      <a href="#notes">项目手记</a>
+      <a class="github" href="https://github.com/decadeheart/pet" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="question" id="samples">
+      <div class="intro">
+        <p class="eyebrow">宠物时光机</p>
+        <h1 id="question">它<span>小时候<svg viewBox="0 0 180 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14Q70 -2 177 8C121 6 73 8 33 15"/></svg></span>，<br>会是什么模样？</h1>
+        <p class="lead">用一张现在的照片，和 AI 一起想象<br>你还没遇见它的那些日子。</p>
+      </div>
+
+      <div class="gallery" aria-label="猫狗月龄对比" role="group">
+        <div class="album">
+          <div class="photos">
+            <figure class="print now">
+              <img id="adult" width="887" height="887" src="assets/cat.jpg" alt="成年橘白猫趴在毯子上">
+              <figcaption>现在的它</figcaption>
+            </figure>
+            <figure class="print then">
+              <img id="young" width="768" height="768" src="assets/cat2.png" fetchpriority="high" alt="AI 想象的两个月大的橘白猫">
+              <figcaption><span id="age-label">两个月的它</span>
+                <svg viewBox="0 0 32 29" aria-hidden="true"><path d="M17 26C12 18 0 13 3 6 6-1 15 5 16 10 21-2 32 2 29 11 28 16 21 21 17 26Z"/></svg>
+              </figcaption>
+            </figure>
+          </div>
+          <svg class="stars" viewBox="0 0 72 74" aria-hidden="true">
+            <path d="M26 4C24 21 20 28 5 31c14 1 19 8 21 27 2-20 7-24 19-27C34 29 28 22 26 4ZM55 32c-1 12-5 16-13 18 9 2 12 5 13 18 1-12 6-17 13-18-8-1-12-7-13-18Z"/>
+          </svg>
+          <svg class="curl" viewBox="0 0 150 68" aria-hidden="true">
+            <path d="M4 58C32 22 80 30 71 52c-7 16-34-1-14-22s47 1 86-24M121 6l23-2-10 22"/>
+          </svg>
+        </div>
+        <div class="controls" hidden>
+          <div role="group" aria-label="选择宠物" class="pets">
+            <button data-pet="cat" aria-pressed="true"><svg aria-hidden="true"><use href="#cat"/></svg>猫咪</button>
+            <button data-pet="dog" aria-pressed="false"><svg aria-hidden="true"><use href="#dog"/></svg>狗狗</button>
+          </div>
+          <div role="group" aria-label="选择月龄" class="ages">
+            <button data-age="1" aria-pressed="false">1 个月</button>
+            <button data-age="2" aria-pressed="true">2 个月</button>
+            <button data-age="5" aria-pressed="false">5 个月</button>
+          </div>
+        </div>
+        <p class="caption">AI 生成样片<span class="interactive" hidden> · 可切换猫狗和月龄</span></p>
+        <p class="sr-only" role="status" id="status"></p>
+      </div>
+
+      <div class="actions">
+        <a href="https://www.ai4network.xyz/pet/" class="primary" title="在 AI4Network 打开宠物时光机" target="_blank" rel="noopener noreferrer">打开时光机<svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button id="play" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M11.5 9.8 18 14l-6.5 4.2Z" fill="currentColor"/></svg>看 5 秒短片</button>
+      </div>
+    </section>
+
+    <section class="notes wrap" id="notes" aria-labelledby="notes-heading">
+      <div class="line">
+        <svg class="peeker" viewBox="0 0 185 85" aria-hidden="true">
+          <path class="fur" d="M27 73c-4-19-3-47 2-62 2-4 17 6 25 14 9-2 22-2 29 0 7-6 23-17 25-13 4 13 5 23 4 33Q119 61 111 73"/>
+          <path d="M35 27l1-6 7 6m53-1 6-5v8M51 48v4m34-4v4M65 55h5l-2.5 2.5ZM67.5 58q-4 6-8 1m8.5-1q4 6 8 1M36 49l-15-4m16 10-15 2m76-8 15-4m-15 10 15 3"/>
+          <path class="fur" d="M37 73c-1-10 6-13 13-9 6 4 4 16-5 16-4 0-7-2-8-7ZM84 72c-2-11 11-13 15-5 5 12-11 18-15 5Z"/>
+          <path d="M43 78v-4m5 4v-4m42 4v-4m5 4v-4"/>
+          <path class="ginger" d="M58 25l3 10m6-11v13m9-12-2 9m50-9c-5-7-11-11-6-15q4-3 8 4c6-9 13-1 5 5Z"/>
+        </svg>
+      </div>
+      <div class="journal">
+        <article>
+          <p class="micro" lang="en">VIBE CODING</p>
+          <h2 id="notes-heading">项目手记</h2>
+          <p>很多人第一次见到自家猫狗时，它已经长大了。手机里翻到最早的那张，也只能看到相遇那天。我想给这样的相册多加一页。</p>
+          <p>调试时，我总盯着橘猫嘴边的那块小斑点。<a data-month="2" href="assets/cat2.png">两个月</a>时几乎看不见，到了<a data-month="5" href="assets/cat5.png">五个月</a>又出现了。这也是我想保留两张照片并排对比的原因。AI 可以想象它的童年，只有你知道它像不像。</p>
+        </article>
+        <div class="questions">
+          <details>
+            <summary>一张照片怎么变成童年照？</summary>
+            <p>先选猫咪或狗狗，再选 1、2 或 5 个月。我给每种组合写了不同的提示词，让 FLUX.2 Klein 参考原照里的毛色和五官，画出幼年模样。上面的六张幼年照就是用这两张成年样片生成的。</p>
+          </details>
+          <details>
+            <summary>能留下哪些纪念？</summary>
+            <p>在时光机里，可以下载幼年照，或把今昔两张照片做成一张带名字的纪念卡。也可以用一张照片生成约 5 秒的竖屏无声短片。相册只存在当前浏览器里，喜欢的作品记得下载。</p>
+          </details>
+          <details>
+            <summary>照片会传到哪里？</summary>
+            <p>这个介绍页只展示预先生成的样片。点击「打开时光机」会前往 AI4Network 的试用网站，成年人可以先用站内样片试试。试用有次数限制，等待时可能显示可关闭的广告。</p>
+            <p>使用自己的照片时，请选一张有权使用、不含人物的单宠照。确认生成后，压缩照片会经东京服务器送到项目的计算主机，仅用于本次生成，不用于训练。详情见试用网站的「照片隐私与试用说明」。</p>
+          </details>
+          <details>
+            <summary>哪些代码开源了？</summary>
+            <p>这个介绍页的 HTML、CSS 和 JavaScript 采用 MIT 许可，可以在 <a href="https://github.com/decadeheart/pet">GitHub 查看源码</a>。样片、品牌及字体另有说明。线上生成服务、模型和部署配置不在仓库里。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>遇见你之前 <b>·</b> AI4Network</span>
+    <button id="copy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4M9 7l1.7-1.7a5 5 0 1 1 7 7L16 14m-1 2-2 2a5 5 0 1 1-7-7l2-2"/></svg>复制页面链接</button>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+  <p id="message" role="status"></p>
+
+  <dialog id="movie" aria-labelledby="movie-title">
+    <div class="film-head">
+      <strong id="movie-title">AI 短片</strong>
+      <button id="close" aria-label="关闭短片" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <video controls muted playsinline preload="none" aria-label="AI 生成的宠物短片，约 5 秒，无声"></video>
+    <p id="film-note"></p>
+  </dialog>
+</body>
+</html>
