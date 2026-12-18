@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcf8ef">
   <title>遇见你之前 · 宠物时光机</title>
-  <meta name="description" content="如果相遇时它已经长大了呢？切换猫咪和狗狗，看看 AI 想象中它们 1、2、5 个月的模样，听听一张童年照背后的开发故事。">
+  <meta name="description" content="用一张猫狗照片，想象它 1、2、5 个月时的样子，或做一段萌宠舞蹈视频。可直接试用在线 Demo，也可查看 Pet Time Machine 开源代码，在 Windows 上本地生成。">
   <link rel="canonical" href="https://decadeheart.github.io/pet/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="遇见你之前 · 宠物时光机">
   <meta property="og:url" content="https://decadeheart.github.io/pet/">
-  <meta property="og:description" content="用一张现在的照片，想象它小时候的模样。猫狗都有，从满月看到五个月。">
+  <meta property="og:description" content="一张猫狗照片，生成 AI 幼年照和舞蹈短片。打开在线 Demo 试试，或下载开源的 Windows 本地版。">
   <meta property="og:image" content="https://decadeheart.github.io/pet/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -43,16 +43,16 @@
     <nav aria-label="项目导航">
       <a href="#notes"><span>项目</span>手记</a>
       <a href="https://decadeheart.github.io/vibe/">作品集</a>
-      <a class="github" href="https://github.com/decadeheart/pet" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+      <a class="github" href="https://github.com/decadeheart/Pet-Time-Machine" aria-label="在 GitHub 查看宠物时光机项目源码" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
     </nav>
   </header>
 
   <main>
     <section class="hero wrap" aria-labelledby="question" id="samples">
       <div class="intro">
-        <p class="eyebrow">宠物时光机</p>
+        <p class="eyebrow">宠物时光机 · 开源项目</p>
         <h1 id="question">它<span>小时候<svg viewBox="0 0 180 17" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14Q70 -2 177 8C121 6 73 8 33 15"/></svg></span>，<br>会是什么模样？</h1>
-        <p class="lead">用一张现在的照片，和 AI 一起想象<br>你还没遇见它的那些日子。</p>
+        <p class="lead">用一张照片，和 AI 一起想象它的童年，<br>也可以让它跟着音乐跳支舞。</p>
       </div>
 
       <div class="gallery" aria-label="猫狗月龄对比" role="group">
@@ -87,13 +87,16 @@
             <button data-age="5" aria-pressed="false">5 个月</button>
           </div>
         </div>
-        <p class="caption">AI 生成样片<span class="interactive" hidden> · 可切换猫狗和月龄</span></p>
+        <div class="preview">
+          <p><span class="caption">AI 生成样片</span><span class="interactive" hidden> · 可切换猫狗和月龄</span></p>
+          <button id="play" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M11.5 9.8 18 14l-6.5 4.2Z" fill="currentColor"/></svg>看 5 秒短片</button>
+        </div>
         <p class="sr-only" role="status" id="status"></p>
       </div>
 
       <div class="actions">
-        <a href="https://www.ai4network.xyz/pet/" class="primary" title="在 AI4Network 打开宠物时光机" target="_blank" rel="noopener noreferrer">打开时光机<svg aria-hidden="true"><use href="#out"/></svg></a>
-        <button id="play" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M11.5 9.8 18 14l-6.5 4.2Z" fill="currentColor"/></svg>看 5 秒短片</button>
+        <a href="https://www.ai4network.xyz/pet/" class="primary" title="在 AI4Network 在线试用宠物时光机" target="_blank" rel="noopener noreferrer">在线 Demo<svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://github.com/decadeheart/Pet-Time-Machine" class="source-code" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>项目源码</a>
       </div>
     </section>
 
@@ -116,21 +119,27 @@
         </article>
         <div class="questions">
           <details>
+            <summary>在线 Demo 和开源本地版怎么选？</summary>
+            <p>想在手机上试一下，可以直接打开<a href="https://www.ai4network.xyz/pet/" target="_blank" rel="noopener noreferrer">在线 Demo</a>。选一张猫狗照片，就能生成幼年照或 5 秒舞蹈短片。在线试用有次数限制，等待时可能显示可关闭的广告。</p>
+            <p>想用自己的显卡生成，可以下载<a href="https://github.com/decadeheart/Pet-Time-Machine/releases" target="_blank" rel="noopener noreferrer">Windows 本地版</a>。完整版需要 WSL 2、Ubuntu 24.04 和兼容的 NVIDIA 显卡。装好模型后可离线使用，舞蹈时长可选 1–300 秒。</p>
+          </details>
+          <details>
             <summary>一张照片怎么变成童年照？</summary>
             <p>先选猫咪或狗狗，再选 1、2 或 5 个月。我给每种组合写了不同的提示词，让 FLUX.2 Klein 参考原照里的毛色和五官，画出幼年模样。上面的六张幼年照就是用这两张成年样片生成的。</p>
           </details>
           <details>
             <summary>能留下哪些纪念？</summary>
-            <p>在时光机里，可以下载幼年照，或把今昔两张照片做成一张带名字的纪念卡。也可以用一张照片生成约 5 秒的竖屏无声短片。相册只存在当前浏览器里，喜欢的作品记得下载。</p>
+            <p>可以下载幼年照，把今昔两张照片做成带名字的纪念卡，或把舞蹈视频保存为配乐版或无声版 MP4。同一段视频切换声音不用重新生成。相册只保存在当前浏览器里，喜欢的作品记得下载。</p>
           </details>
           <details>
             <summary>照片会传到哪里？</summary>
-            <p>这个介绍页只展示预先生成的样片。点击「打开时光机」会前往 AI4Network 的试用网站，成年人可以先用站内样片试试。试用有次数限制，等待时可能显示可关闭的广告。</p>
-            <p>使用自己的照片时，请选一张有权使用、不含人物的单宠照。确认生成后，压缩照片会经东京服务器送到项目的计算主机，仅用于本次生成，不用于训练。详情见试用网站的「照片隐私与试用说明」。</p>
+            <p>这个介绍页只展示预制的 AI 样片，不接收照片。使用本地版时，照片在自己的电脑上处理。在线 Demo 仅供成年人使用，确认生成后才会上传压缩图。</p>
+            <p>请选一张有权使用、不含人物的单宠照。在线生成时，照片经东京服务器送到计算主机，仅用于本次生成，不用于训练。详情见试用站的「隐私详情与试用说明」。</p>
           </details>
           <details>
             <summary>哪些代码开源了？</summary>
-            <p>这个介绍页的 HTML、CSS 和 JavaScript 采用 MIT 许可，可以在 <a href="https://github.com/decadeheart/pet">GitHub 查看源码</a>。样片、品牌及字体另有说明。线上生成服务、模型和部署配置不在仓库里。</p>
+            <p><a href="https://github.com/decadeheart/Pet-Time-Machine" target="_blank" rel="noopener noreferrer">Pet Time Machine 项目源码</a>包含网页、本地服务、幼年照与舞蹈视频的生成代码。原创应用代码采用 Apache-2.0 许可。模型权重需另行下载，模型和样片的使用条件见<a href="https://github.com/decadeheart/Pet-Time-Machine/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener noreferrer">许可说明</a>。</p>
+            <p>本介绍页的代码单独采用 MIT 许可，品牌与样片另有说明。</p>
           </details>
         </div>
       </div>

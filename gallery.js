@@ -65,7 +65,7 @@ async function showPair(selection) {
   } finally {
     if (requested === selection || requested === current) {
       gallery.removeAttribute("aria-busy");
-      caption.textContent = "AI 生成样片 · 可切换猫狗和月龄";
+      caption.textContent = "AI 生成样片";
     }
   }
 }
